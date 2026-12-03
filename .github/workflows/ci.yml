@@ -13,6 +13,22 @@ jobs:
       - name: build
         run: make all tools
 
+      - name: Package IPA
+        run: |
+          mkdir -p Payload
+          make app
+          cp -R build/melatonin.app Payload/
+          zip -r melatonin.ipa Payload
+          rm -rf Payload
+
+      - name: Upload IPA Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: melatonin-ipa
+          path: melatonin.ipa
+          if-no-files-found: error
+          retention-days: 7
+
       - name: simulator assertions
         run: make test
 
