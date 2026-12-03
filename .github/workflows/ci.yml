@@ -17,7 +17,7 @@ jobs:
         run: |
           mkdir -p Payload
           make app
-          cp -R build/melatonin.app Payload/
+          cp -R build/Melatonin.app Payload/
           zip -r melatonin.ipa Payload
           rm -rf Payload
 
